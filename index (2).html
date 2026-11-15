@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SOCRAM TV</title>
+<meta name="theme-color" content="#e8192c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOCRAM TV">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/socramtv/SocramAce/refs/heads/main/icon-192.png">
+<link rel="manifest" id="mf">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e8192c;--rdk:#b5121f;--gold:#f5a623;
+  --dk:#0a0a0f;--dk2:#111118;--dk3:#1a1a24;
+  --tx:#e8e8f0;--mu:#7a7a9a;--br:rgba(255,255,255,.07);--cd:rgba(255,255,255,.04);
+  --gn:#00c896;--bl:#4a9eff;--fav:#f5a623;
+}
+/* ── TEMA CLARO ── */
+body.light{
+  --dk:#f4f6fa;--dk2:#ffffff;--dk3:#eaecf0;
+  --tx:#111827;--mu:#6b7280;--br:rgba(0,0,0,.09);--cd:rgba(0,0,0,.025);
+}
+body.light .lb{background:linear-gradient(90deg,#eff2ff,#f3f6ff)!important}
+body.light .dlb{background:linear-gradient(90deg,#effff5,#f0fef7)!important}
+body.light #ib{background:linear-gradient(135deg,#fff0f2,#ffe8ec)!important}
+body.light .toast{background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.14)}
+body.light .mo{background:#fff}
+body.light .mo-l{background:var(--dk3);color:#555}
+body.light .cc{box-shadow:0 1px 5px rgba(0,0,0,.07)}
+body.light .clw{background:#e8eaed}
+body.light header{box-shadow:0 2px 12px rgba(232,25,44,.12)}
+body.light .tw{box-shadow:0 1px 4px rgba(0,0,0,.06)}
+body.light .bcp{color:#555}
+body.light .sinp{background:#fff;color:var(--tx)}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--dk);color:var(--tx);font-family:'Barlow',sans-serif;min-height:100vh;overflow-x:hidden;transition:background .25s,color .25s}
+
+/* HEADER */
+header{background:var(--dk2);border-bottom:2px solid var(--red);padding:0 14px;position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:space-between;height:54px;box-shadow:0 4px 20px rgba(232,25,44,.28)}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-i{width:36px;height:36px;border-radius:8px;overflow:hidden;flex-shrink:0;box-shadow:0 0 14px rgba(232,25,44,.5)}
+.logo-i img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-t{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;line-height:1}
+.logo-t span{color:var(--red)}
+.live{display:flex;align-items:center;gap:5px;background:rgba(232,25,44,.14);border:1px solid var(--red);border-radius:4px;padding:3px 9px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--red)}
+.dot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:pu 1.2s infinite}
+@keyframes pu{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.6)}}
+/* THEME TOGGLE */
+.hdr-right{display:flex;align-items:center;gap:8px}
+.btn-theme{
+  width:36px;height:36px;border-radius:8px;cursor:pointer;
+  border:1.5px solid var(--br);background:var(--cd);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;transition:all .25s;flex-shrink:0;
+}
+.btn-theme:hover{border-color:var(--mu);background:rgba(255,255,255,.08);transform:rotate(20deg) scale(1.08)}
+body.light .btn-theme:hover{background:rgba(0,0,0,.06)}
+@keyframes themeFlip{0%{transform:rotate(0)}50%{transform:rotate(180deg) scale(.8)}100%{transform:rotate(360deg)}}
+.btn-theme.spin{animation:themeFlip .4s ease}
+
+/* LISTA */
+.lb{background:linear-gradient(90deg,#0c0a18,#16122a);border-bottom:1px solid rgba(74,158,255,.2);padding:7px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lb-lbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--mu);flex-shrink:0;letter-spacing:.5px}
+.lb-btns{display:flex;gap:6px;flex:1}
+.lb-btn{flex:1;padding:6px 10px;border-radius:7px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;cursor:pointer;border:1px solid var(--br);background:var(--cd);color:var(--mu);transition:all .2s;text-align:center;white-space:nowrap}
+.lb-btn.on{background:rgba(74,158,255,.18);border-color:rgba(74,158,255,.5);color:var(--bl)}
+.lb-btn:hover:not(.on){border-color:var(--mu);color:var(--tx)}
+.lb-cnt{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--mu);margin-left:auto;flex-shrink:0}
+.lb-cnt b{color:var(--gn)}
+
+/* DOWNLOADS — nuevo diseño */
+.dlb{background:linear-gradient(90deg,#060e08,#0b1510);border-bottom:1px solid rgba(0,200,150,.18);padding:8px 14px;display:flex;flex-direction:column;gap:6px}
+.dlb-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--mu);letter-spacing:1px;text-transform:uppercase}
+.dlb-title strong{color:var(--gn)}
+.dlb-bs{display:flex;gap:6px;flex-wrap:wrap}
+.btn-dl{display:flex;align-items:center;gap:6px;background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.28);border-radius:7px;padding:7px 13px;color:var(--gn);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;text-decoration:none;transition:all .2s;white-space:nowrap;flex:1;justify-content:center}
+.btn-dl:hover{background:rgba(0,200,150,.2);border-color:var(--gn)}
+.btn-dl span{font-size:14px}
+
+/* INSTALL */
+#ib{display:none;background:linear-gradient(135deg,#1c0a0e,#270f16);border-bottom:1px solid rgba(232,25,44,.3);padding:9px 14px;align-items:center;justify-content:space-between;gap:8px}
+#ib.show{display:flex}
+.ib-t{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--tx)}
+.ib-t strong{color:var(--red)}
+.ib-bs{display:flex;gap:6px}
+#bInst{background:var(--red);border:none;border-radius:6px;padding:7px 12px;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;cursor:pointer}
+#bDis{background:none;border:1px solid var(--br);border-radius:6px;padding:7px 9px;color:var(--mu);font-size:11px;cursor:pointer}
+
+/* STATS */
+.stb{background:var(--dk3);border-bottom:1px solid var(--br);padding:6px 14px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
+.stb::-webkit-scrollbar{display:none}
+.sti{display:flex;align-items:center;gap:5px;flex-shrink:0;font-family:'Barlow Condensed',sans-serif;font-size:11px}
+.stn{font-weight:700;color:var(--red)}
+.stl{color:var(--mu)}
+
+/* SEARCH */
+.sw{background:var(--dk2);border-bottom:1px solid var(--br);padding:9px 14px}
+.sbx{position:relative;display:flex;align-items:center}
+.sic{position:absolute;left:11px;font-size:14px;color:var(--mu);pointer-events:none;z-index:1}
+.sinp{width:100%;background:var(--dk3);border:1px solid var(--br);border-radius:8px;padding:9px 14px 9px 35px;color:var(--tx);font-family:'Barlow',sans-serif;font-size:14px;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.sinp:focus{border-color:var(--red)}
+.sinp::placeholder{color:var(--mu)}
+
+/* TABS */
+.tw{background:var(--dk2);border-bottom:1px solid var(--br);overflow-x:auto;scrollbar-width:none;padding:0 14px;display:flex}
+.tw::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:11px 12px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;color:var(--mu);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;text-transform:uppercase}
+.tab:hover{color:var(--tx)}
+.tab.on{color:var(--red);border-bottom-color:var(--red)}
+.tab.fav-tab.on{color:var(--fav);border-bottom-color:var(--fav)}
+
+/* MAIN */
+.main{padding:14px 14px 34px;max-width:1400px;margin:0 auto}
+.cah{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--br)}
+.cai{font-size:18px;line-height:1}
+.cat{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px}
+.cac{margin-left:auto;font-size:11px;color:var(--mu);font-family:'Barlow Condensed',sans-serif}
+
+/* CHANNEL GRID */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* CHANNEL CARD */
+.cc{background:var(--cd);border:1px solid var(--br);border-radius:10px;padding:11px;display:flex;align-items:center;gap:10px;transition:all .2s;position:relative;overflow:hidden}
+.cc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);opacity:0;transition:opacity .2s}
+.cc:hover{background:rgba(232,25,44,.07);border-color:rgba(232,25,44,.28);transform:translateX(2px)}
+.cc:hover::before{opacity:1}
+.cc.is-fav{border-color:rgba(245,166,35,.35)}
+.cc.is-fav::before{opacity:1;background:var(--fav)}
+
+.clw{width:48px;height:48px;flex-shrink:0;background:var(--dk3);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--br);position:relative}
+.clg{width:40px;height:40px;object-fit:contain}
+.clb{font-family:'Bebas Neue',sans-serif;font-size:10px;color:var(--red);display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;padding:2px;line-height:1.2}
+.csb{position:absolute;bottom:0;right:0;font-size:9px;background:rgba(0,0,0,.7);border-radius:3px 0 0 0;padding:1px 2px;line-height:1}
+
+.ci{flex:1;min-width:0}
+.cn{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.cm{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.cs{font-size:10px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;font-weight:600;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.06);color:var(--mu)}
+.cq{font-size:10px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;font-weight:700;padding:2px 5px;border-radius:3px}
+.qf{background:rgba(245,166,35,.15);color:var(--gold)}.qh{background:rgba(0,200,150,.12);color:var(--gn)}.q4{background:rgba(120,80,255,.15);color:#a78bfa}.qs{background:rgba(255,255,255,.06);color:var(--mu)}
+
+/* CARD ACTIONS */
+.ca{flex-shrink:0;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.ca-top{display:flex;gap:4px;align-items:stretch}
+.bpl{background:var(--red);border:none;border-radius:6px;padding:7px 9px;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.bpl:hover{background:var(--rdk);transform:scale(1.04)}
+/* ── BOTÓN FAVORITO VISTOSO ── */
+.bfav{
+  width:32px;height:32px;border-radius:6px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;line-height:1;transition:all .22s;flex-shrink:0;
+  border:1.5px dashed rgba(245,166,35,.5);
+  background:rgba(245,166,35,.06);
+  color:rgba(245,166,35,.5);
+}
+.bfav:hover{border-style:solid;border-color:var(--fav);background:rgba(245,166,35,.16);color:var(--fav);transform:scale(1.14)}
+.bfav.on{border-style:solid;border-color:var(--fav);background:linear-gradient(135deg,rgba(245,166,35,.22),rgba(255,180,0,.12));color:var(--fav);box-shadow:0 0 8px rgba(245,166,35,.35),inset 0 0 4px rgba(245,166,35,.1)}
+.bfav.on:hover{transform:scale(1.12);box-shadow:0 0 14px rgba(245,166,35,.55)}
+@keyframes favPop{0%{transform:scale(1)}40%{transform:scale(1.4)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+.bfav.pop{animation:favPop .35s ease}
+.bcp{background:var(--dk3);border:1px solid var(--br);border-radius:6px;padding:5px 7px;color:var(--mu);font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;cursor:pointer;transition:all .2s;width:100%}
+.bcp:hover{color:var(--tx);border-color:var(--mu)}
+.bcp.ok{color:var(--gn);border-color:var(--gn)}
+
+/* FAVORITOS VACÍO */
+.fav-empty{text-align:center;padding:50px 20px;color:var(--mu)}
+.fav-empty-i{font-size:48px;margin-bottom:12px}
+.fav-empty-t{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--tx);margin-bottom:8px}
+.fav-empty-s{font-size:13px;line-height:1.6}
+
+/* EMPTY */
+.empty{text-align:center;padding:40px 20px;color:var(--mu)}
+.empty-i{font-size:40px;margin-bottom:10px}
+.empty-t{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;margin-bottom:6px;color:var(--tx)}
+
+footer{padding:16px 14px;text-align:center;border-top:1px solid var(--br);color:var(--mu);font-size:11px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;line-height:1.9}
+footer span{color:var(--red)}
+
+/* MODAL */
+.mov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:600;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px)}
+.mov.open{display:flex}
+.mo{background:var(--dk2);border:1px solid var(--br);border-top:2px solid var(--red);border-radius:12px;padding:20px;max-width:440px;width:100%;animation:mi .2s ease;position:relative}
+@keyframes mi{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.mo-t{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:2px;margin-bottom:12px;padding-right:24px;line-height:1.2}
+.mo-l{background:var(--dk3);border:1px solid var(--br);border-radius:7px;padding:10px 12px;font-size:11px;color:var(--mu);font-family:monospace;word-break:break-all;margin-bottom:12px;user-select:all}
+.mo-bs{display:flex;gap:7px;flex-wrap:wrap}
+.mb{flex:1;min-width:100px;padding:9px 12px;border-radius:7px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;text-decoration:none;text-align:center;border:none;display:block;transition:all .2s}
+.mbp{background:var(--red);color:#fff}.mbp:hover{background:var(--rdk)}
+.mbs{background:var(--dk3);color:var(--tx);border:1px solid var(--br)}.mbs:hover{border-color:var(--mu)}
+.mo-x{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer;padding:3px;line-height:1}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(18px);background:var(--dk3);border:1px solid var(--br);border-left:3px solid var(--gn);border-radius:8px;padding:9px 16px;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:1px;color:var(--gn);opacity:0;transition:all .28s;z-index:9999;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ══ MODAL CARGA LISTA M3U ══ */
+.m3u-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:700;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px)}
+.m3u-overlay.open{display:flex}
+.m3u-box{background:var(--dk2);border:1px solid var(--br);border-top:2px solid var(--bl);border-radius:14px;padding:22px;max-width:500px;width:100%;animation:mi .22s ease;position:relative}
+body.light .m3u-box{background:#fff}
+.m3u-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;margin-bottom:6px;color:var(--tx);display:flex;align-items:center;gap:8px}
+.m3u-title .badge{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1px;background:rgba(74,158,255,.15);border:1px solid rgba(74,158,255,.35);color:var(--bl);padding:3px 8px;border-radius:4px;font-weight:700}
+.m3u-sub{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--mu);letter-spacing:.5px;margin-bottom:18px}
+
+.m3u-section{margin-bottom:16px}
+.m3u-section-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--mu);text-transform:uppercase;margin-bottom:8px;padding-left:2px}
+
+/* URL input */
+.m3u-url-row{display:flex;gap:6px}
+.m3u-url-input{flex:1;background:var(--dk3);border:1px solid var(--br);border-radius:8px;padding:10px 13px;color:var(--tx);font-family:'Barlow',sans-serif;font-size:13px;outline:none;transition:border-color .2s;min-width:0}
+body.light .m3u-url-input{background:#f4f6fa}
+.m3u-url-input:focus{border-color:var(--bl)}
+.m3u-url-input::placeholder{color:var(--mu);font-size:12px}
+.m3u-load-btn{background:var(--bl);border:none;border-radius:8px;padding:10px 14px;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.m3u-load-btn:hover{background:#2d7ae0;transform:scale(1.03)}
+.m3u-load-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* Divider */
+.m3u-or{display:flex;align-items:center;gap:10px;margin:14px 0}
+.m3u-or-line{flex:1;height:1px;background:var(--br)}
+.m3u-or-txt{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--mu);letter-spacing:1px}
+
+/* File drop */
+.m3u-drop{border:2px dashed var(--br);border-radius:10px;padding:20px 16px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.m3u-drop:hover,.m3u-drop.drag{border-color:var(--bl);background:rgba(74,158,255,.06)}
+.m3u-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.m3u-drop-icon{font-size:28px;margin-bottom:6px}
+.m3u-drop-txt{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;color:var(--tx);letter-spacing:.5px}
+.m3u-drop-sub{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--mu);margin-top:3px}
+
+/* Saved lists */
+.m3u-saved{display:flex;flex-direction:column;gap:5px;max-height:130px;overflow-y:auto}
+.m3u-saved::-webkit-scrollbar{width:4px}
+.m3u-saved::-webkit-scrollbar-track{background:transparent}
+.m3u-saved::-webkit-scrollbar-thumb{background:var(--br);border-radius:2px}
+.m3u-saved-item{display:flex;align-items:center;gap:8px;background:var(--cd);border:1px solid var(--br);border-radius:7px;padding:7px 10px;cursor:pointer;transition:all .2s}
+.m3u-saved-item:hover{border-color:var(--bl);background:rgba(74,158,255,.08)}
+.m3u-saved-name{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;color:var(--tx);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m3u-saved-cnt{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--mu)}
+.m3u-saved-del{background:none;border:none;color:var(--mu);font-size:14px;cursor:pointer;padding:0 2px;line-height:1;flex-shrink:0}
+.m3u-saved-del:hover{color:var(--red)}
+.m3u-saved-empty{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--mu);text-align:center;padding:12px 0;letter-spacing:.5px}
+
+/* Progress */
+.m3u-progress{display:none;margin-top:14px}
+.m3u-progress.show{display:block}
+.m3u-prog-txt{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--mu);margin-bottom:6px;letter-spacing:.5px}
+.m3u-prog-bar{height:4px;background:var(--br);border-radius:2px;overflow:hidden}
+.m3u-prog-fill{height:100%;background:var(--bl);border-radius:2px;transition:width .3s;width:0%}
+
+/* Actions */
+.m3u-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.m3u-close-btn{flex:1;padding:10px 14px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;border:1px solid var(--br);background:var(--dk3);color:var(--tx);transition:all .2s}
+body.light .m3u-close-btn{background:#eee}
+.m3u-close-btn:hover{border-color:var(--mu)}
+
+/* lb-btn para lista 3 */
+.lb-btn-l3{background:rgba(0,200,150,.12)!important;border-color:rgba(0,200,150,.35)!important;color:var(--gn)!important}
+.lb-btn-l3.on{background:rgba(0,200,150,.22)!important;border-color:var(--gn)!important;color:var(--gn)!important}
+.lb-btn-add{background:rgba(74,158,255,.1)!important;border-style:dashed!important;border-color:rgba(74,158,255,.4)!important;color:var(--bl)!important;flex:0!important;padding:5px 10px!important;white-space:nowrap}
+.lb-btn-add:hover{background:rgba(74,158,255,.18)!important;border-style:solid!important}
+
+/* ── Lista única + EPG ── */
+.lb-btn-main{background:rgba(0,200,150,.12)!important;border-color:rgba(0,200,150,.35)!important;color:var(--gn)!important}
+.lb-btn-main.on{background:rgba(0,200,150,.22)!important;border-color:var(--gn)!important}
+.lb-btn-ref{flex:0!important;padding:5px 10px!important}
+.lb-st{flex-basis:100%;font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--mu);letter-spacing:.4px}
+.lb-st b{color:var(--gn);font-weight:600}
+.epg{margin-top:5px;min-width:0}
+.epg:empty{display:none}
+.ep-now{display:flex;gap:6px;align-items:baseline;font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--tx);min-width:0}
+.ep-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.ep-h{flex-shrink:0;color:var(--mu);font-size:10px}
+.ep-bar{height:3px;border-radius:2px;background:var(--br);margin:3px 0;overflow:hidden}
+.ep-bar i{display:block;height:100%;background:var(--red)}
+.ep-nx{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-epg{margin-bottom:12px;max-height:230px;overflow-y:auto;border:1px solid var(--br);border-radius:7px;padding:2px 10px}
+.mo-epg:empty{display:none}
+.mo-ep{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--br);font-size:12px}
+.mo-ep:last-child{border-bottom:none}
+.mo-ep.now b{color:var(--red)}
+.mo-eh{flex-shrink:0;font-family:'Barlow Condensed',sans-serif;color:var(--mu);width:38px}
+.mo-ed{color:var(--mu);font-size:11px;line-height:1.35;margin-top:2px;font-weight:400}
+@media(max-width:580px){
+  .cg{grid-template-columns:1fr}
+  .main{padding:10px 10px 30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-i">
+      <img src="https://raw.githubusercontent.com/socramtv/SocramAce/refs/heads/main/icon-192.png" alt="SOCRAM TV"
+           onerror="this.parentElement.innerHTML='<span style=font-size:18px;display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:var(--red);border-radius:8px>📺</span>'">
+    </div>
+    <div class="logo-t">SOCRAM <span>TV</span></div>
+  </div>
+  <div class="hdr-right">
+    <button class="btn-theme" id="btnTheme" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+    <div class="live"><div class="dot"></div>EN VIVO</div>
+  </div>
+</header>
+
+<!-- LISTA ÚNICA -->
+<div class="lb">
+  <span class="lb-lbl">📡 Lista:</span>
+  <div class="lb-btns">
+    <button class="lb-btn lb-btn-main on" id="btnMain" onclick="setLista('main')">🟢 ACETV+</button>
+    <button class="lb-btn lb-btn-l3" id="btnL3" onclick="setLista('custom')" style="display:none">🟢 <span id="l3name">Personal</span></button>
+    <button class="lb-btn lb-btn-add" id="btnAddLista" onclick="openM3U()" title="Cargar lista M3U externa">➕ M3U</button>
+    <button class="lb-btn lb-btn-add lb-btn-ref" id="btnRef" onclick="refreshAll(true)" title="Actualizar lista y guía">🔄</button>
+  </div>
+  <div class="lb-cnt"><b id="lbCnt">0</b> canales</div>
+  <div class="lb-st" id="lbSt"></div>
+</div>
+
+<!-- MODAL CARGA M3U -->
+<div class="m3u-overlay" id="m3uOverlay">
+  <div class="m3u-box">
+    <div class="m3u-title">📡 LISTA PERSONALIZADA <span class="badge">M3U</span></div>
+    <div class="m3u-sub">Carga cualquier lista M3U con canales Acestream</div>
+
+    <!-- URL -->
+    <div class="m3u-section">
+      <div class="m3u-section-title">🌐 Desde URL</div>
+      <div class="m3u-url-row">
+        <input class="m3u-url-input" id="m3uUrl" type="url" placeholder="https://ejemplo.com/lista.m3u" autocomplete="off" autocorrect="off">
+        <button class="m3u-load-btn" id="m3uLoadUrlBtn" onclick="loadM3UFromUrl()">⬇ CARGAR</button>
+      </div>
+    </div>
+
+    <div class="m3u-or"><div class="m3u-or-line"></div><div class="m3u-or-txt">O</div><div class="m3u-or-line"></div></div>
+
+    <!-- ARCHIVO -->
+    <div class="m3u-section">
+      <div class="m3u-section-title">📁 Desde archivo local</div>
+      <div class="m3u-drop" id="m3uDrop">
+        <input type="file" id="m3uFile" accept=".m3u,.m3u8,.txt" onchange="loadM3UFromFile(this)">
+        <div class="m3u-drop-icon">📂</div>
+        <div class="m3u-drop-txt">Arrastra o pulsa para seleccionar</div>
+        <div class="m3u-drop-sub">.m3u · .m3u8 · .txt</div>
+      </div>
+    </div>
+
+    <!-- LISTAS GUARDADAS -->
+    <div class="m3u-section" id="m3uSavedSection">
+      <div class="m3u-section-title">💾 Listas guardadas</div>
+      <div class="m3u-saved" id="m3uSavedList"></div>
+    </div>
+
+    <!-- PROGRESO -->
+    <div class="m3u-progress" id="m3uProgress">
+      <div class="m3u-prog-txt" id="m3uProgTxt">Cargando...</div>
+      <div class="m3u-prog-bar"><div class="m3u-prog-fill" id="m3uProgFill"></div></div>
+    </div>
+
+    <div class="m3u-actions">
+      <button class="m3u-close-btn" onclick="closeM3U()">✕ Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- DESCARGA ACESTREAM -->
+<div class="dlb">
+  <div class="dlb-title">⬇ <strong>Acestream</strong> para reproducir los canales:</div>
+  <div class="dlb-bs">
+    <a class="btn-dl" href="https://www.mediafire.com/file/v5bn2mkcnjwvv2l/Ace_Stream_%2540McKlaus_Appss_Dark_MOD_Arm8.apk/file" target="_blank">
+      <span>📱</span> Acestream ARM8 Móvil
+    </a>
+    <a class="btn-dl" href="https://www.mediafire.com/file/kjpzir3omat2g85/Ace_Stream_%2540McKlaus_Appss_Dark_MOD_Arm7.apk/file" target="_blank">
+      <span>📺</span> Acestream ARM7 TV y Móvil
+    </a>
+  </div>
+</div>
+
+<!-- PWA INSTALL -->
+<div id="ib">
+  <div class="ib-t">🏠 Instala <strong>SOCRAM TV</strong> como app</div>
+  <div class="ib-bs"><button id="bInst">⬇ INSTALAR</button><button id="bDis">✕</button></div>
+</div>
+
+<div class="stb" id="stb"></div>
+<div class="sw"><div class="sbx"><span class="sic">🔍</span><input class="sinp" type="search" id="srch" placeholder="Buscar canal o programa..." autocomplete="off"></div></div>
+<div class="tw" id="tw"></div>
+<div class="main" id="main"></div>
+
+<footer>SOCRAM TV &nbsp;·&nbsp; <span>by Socram MASP</span><br>Lista: ACETV+ (Dropbox) &nbsp;·&nbsp; EPG: dobleM &nbsp;·&nbsp; APK: McKlaus Appss</footer>
+
+<div class="mov" id="mov">
+  <div class="mo">
+    <button class="mo-x" onclick="cMo()">✕</button>
+    <div class="mo-t" id="moT"></div>
+    <div class="mo-l" id="moL"></div>
+    <div class="mo-epg" id="moE"></div>
+    <div class="mo-bs">
+      <a class="mb mbp" id="moA" href="#" target="_blank">▶ ABRIR EN ACESTREAM</a>
+      <button class="mb mbs" id="moC" onclick="cpMo()">📋 COPIAR</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// LISTA ÚNICA: ACETV+ (se carga desde Dropbox) + EPG
+// ═══════════════════════════════════════════════════
+const LIST_URL='https://www.dropbox.com/scl/fi/j0d21bd0qjxjzfrjgdfrf/acetv.txt?rlkey=4fc3w3kru0phxdf64ghnvgynq&st=bpilc9hf&dl=1';
+const LIST_NAME='ACETV+';
+const DEFAULT_EPG=['https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml'];
+const LIST_CACHE_KEY='socram_acetv_list_v1';
+const EPG_CACHE_KEY='socram_acetv_epg_v1';
+const EPG_TTL=3*3600*1000;
+
+// Copia integrada (solo se usa si no hay conexión y no hay copia guardada)
+const SL={"bk_d": "https://www.adslzone.net/app/uploads-adslzone.net/2025/12/dazn-baloncesto-movistar-plus.png", "bk_m": "https://www.adslzone.net/app/uploads-adslzone.net/2026/04/baloncesto-movistar-plus-canales.jpg", "d1": "https://i.ibb.co/FVzKq1y/dazn1.png", "d2": "https://i.ibb.co/Kz0GXSX/dazn2.png", "e1": "https://i.ibb.co/r2Yd7xD/euro1.png", "e2": "https://i.ibb.co/M6h4Qyd/euro2.png", "f1": "https://i.ibb.co/2Ndmtbp/f1.png", "h1": "https://i.ibb.co/CBdGc9f/hypermotion1.png", "h2": "https://i.ibb.co/8K0VrQV/hypermotion2.png", "h3": "https://i.ibb.co/826y2Yv/Hypermotion3.png", "lc5": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%205.png", "mp": "https://i.ibb.co/hFYPWbpJ/plus.png", "md": "https://i.ibb.co/CV4CLjz/deportes.png", "md2": "https://i.ibb.co/q95fBKV/deportes2.png", "md3": "https://i.ibb.co/jDg5qWD/deportes3.png", "md4": "https://i.ibb.co/WDN9NN9/deportes4.png", "md6": "https://www.movistarplus.es/recorte/n/caratula5/M2114916V1621463", "md8": "https://raw.githubusercontent.com/tv-logo/tv-logos/refs/heads/main/countries/spain/deportes-8-por-movistar-plus-es.png", "golf": "https://www.vhv.rs/dpng/d/424-4244985_file-movistar-golf-svg-logo-movistar-golf-hd.png", "golf2": "https://r2.thesportsdb.com/images/media/channel/logo/irjqp71744196637.png", "vamos": "https://i.ibb.co/gWMRpFB/vamos.png", "rfef": "https://static.wikia.nocookie.net/logopedia/images/d/df/Logo_Primera_RFEF_2021.png/revision/latest?cb=20230620215900&path-prefix=es", "c4": "https://cloudfront-eu-central-1.images.arcpublishing.com/prisaradio/MI4TPPGPBRNYPLZDFOSYU26CG4.jpg", "la1": "https://i.ibb.co/Vf2GT70/la1.png", "la2": "https://img2.rtve.es/n/2220921", "t5": "https://i.ibb.co/81wJ3GH/telecinco.png", "bein": "https://cdn-bgp.bluestacks.com/BGP/us/gametiles_com.digiturk.ligtv.jpg", "es3": "https://img.3cat.cat/multimedia/jpg/1/5/1697802708951.jpg", "rm": "https://cdn.sincroguia.tv/uploads/channels/xlogo-real-madrid-tv-158.jpg.pagespeed.ic.MN53oqBu9E.jpg", "st": "https://r2.thesportsdb.com/images/media/channel/logo/fjy5d31700902671.png", "tdp": "https://img2.rtve.es/n/15966755", "moto": "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1772006365-dazn-motogp-699eaba85423e.jpg", "nbae": "https://espnpressroom.com/us/files/2023/02/New-NBA-Logo.png", "nbalp": "https://www.vhv.rs/dpng/d/431-4310509_nba-league-pass-logo-png-transparent-nba-league.png", "sky": "https://pbs.twimg.com/profile_images/1951065414118539266/9Go2oZlV_400x400.jpg", "tc": "https://www.sportsvideo.org/wp-content/uploads/2016/01/tennis-channel-logo-e1518530950839.jpg", "pu": "https://cdn2.downdetector.com/static/uploads/logo/download-2_kvCjesa.png"};
+const SNAP=`BALONCESTO|DAZN Baloncesto|bk_d|DAZN Baloncesto 720p *|dd23f050bfa06aa868adbead83abbde73d1bc7b9
+BALONCESTO|DAZN Baloncesto|bk_d|DAZN Baloncesto 720p **|8033aae52386138bac76bd7a16b8c1ab67bcd679
+BALONCESTO|DAZN Baloncesto|bk_d|DAZN Baloncesto 1080p **|e5b57c3919b1714f01cb6e5f1812d22aa87bae2b
+BALONCESTO|DAZN Baloncesto|bk_d|DAZN Baloncesto 1080p **|f460b9c1b77222ac21b0e148f2b2c07791ce2d5d
+BALONCESTO|DAZN Baloncesto 2|bk_d|DAZN Baloncesto 2 720p *|09ee8afc1d9b468d3b470c682cfcacd58a95e273
+BALONCESTO|DAZN Baloncesto 2|bk_d|DAZN Baloncesto 2 1080p **|8edc606f4b349f43db14f5190180e2873659e972
+BALONCESTO|DAZN Baloncesto 3|bk_d|DAZN Baloncesto 3 720p *|8e2f1e1f1fdc8e7d324dc931a6fb65fc4d1a71da
+BALONCESTO|DAZN Baloncesto 3|bk_d|DAZN Baloncesto 3 1080p **|0ca08fccd1d403b33a6eca52f9a0b6215140e162
+BALONCESTO|M+ Baloncesto|bk_m|M+ Baloncesto 1080p *|5ba57eae303be35f8b551d2ba27b27ef0dd649b0
+BALONCESTO|M+ Baloncesto|bk_m|M+ Baloncesto 1080p *|be93edb36056187656714f66c84026662f483e2f
+BALONCESTO|M+ Baloncesto|bk_m|M+ Baloncesto 1080p *|7afd36951b7c47b2d784ad1282f0d8fa532d0fe0
+BALONCESTO|M+ Baloncesto|bk_m|M+ Baloncesto 1080p **|4639224a85a8e244acfbf6f7f616e062354cf485
+BALONCESTO|M+ Baloncesto 2|bk_m|M+ Baloncesto 2 1080p *|ad50a4fcd5fc51b2fdfaba02216e3e1ee7c310d8
+BALONCESTO||bk_m|M+ Baloncesto 3 1080p *|e675aecf437124d37f7f2daf31669f1af532a50c
+BALONCESTO||bk_m|M+ Baloncesto 3 1080p **|70f7638f664442f1a1d4c2389bed5346e4b72dfb
+DAZN|DAZN 1 HD|d1|DAZN 1 720p **|49545d05f95846e93fd8f08da320be866995c550
+DAZN|DAZN 1 HD|d1|DAZN 1 1080p *|7dfdad16b3f6e75015a3496f43f3a7d290f3e3bc
+DAZN|DAZN 1 HD|d1|DAZN 1 1080p **|43572587b8e9fd112d43b66a36f8ab2c591d87d1
+DAZN|DAZN 2 HD|d2|DAZN 2 720p **|27ed8f532a68301bff62becf01769bb524904814
+DAZN|DAZN 2 HD|d2|DAZN 2 1080p *|feea1c77fb2692e4de0a4465628b367eb4c8aec0
+DAZN|DAZN 3 HD|d1|DAZN 3 1080p *|09e4b75e26a663329264fc386e0193bd3a7b0071
+EUROSPORT|Eurosport 1 HD|e1|Eurosport 1 1080p *|3b2bd7daedec3ef9fb72de78ea05b58a26fd452b
+EUROSPORT|Eurosport 1 HD|e1|Eurosport 1 1080p **|6930c3a2dc706c96cd0a2cd2475f4615e845f191
+EUROSPORT|Eurosport 2|e2|Eurosport 2 720p **|be1ab9f792dac014fc3ce8e7a52e6bdd92bea6c6
+EUROSPORT|Eurosport 2|e2|Eurosport 2 1080p *|f23811d7cebed9847ae7497bb082c1052d11b0b1
+EUROSPORT|Eurosport 2|e2|Eurosport 2 1080p **|dcc3be2e16b61b10557d8a7e954c5496ba5e4b60
+FORMULA 1|DAZN F1 HD|f1|DAZN F1 720p **|cc1e589254acacb246733233397d50e3ab3591a7
+FORMULA 1|DAZN F1 HD|f1|DAZN F1 1080p *|4236714aa65e854f90bb6b710369bfb6e862cb23
+FORMULA 1|DAZN F1 HD|f1|DAZN F1 1080p **|db934620d5c393b399e198706a4efe105612a4a9
+FORMULA 1|DAZN F1 HD|f1|DAZN F1 1080p **|dc149729d6b4be6ae8199eae450611d1d06e5149
+HYPERMOTION|LaLiga TV Hypermotion HD|h1|LaLiga TV Hypermotion 720p *|9743a3b8d01520ec383434fd829340c9d53a7077
+HYPERMOTION|LaLiga TV Hypermotion HD|h1|LaLiga TV Hypermotion 1080p *|a19cada553b895e719796741d9d86785c986fce0
+HYPERMOTION|LaLiga TV Hypermotion HD|h1|LaLiga TV Hypermotion 1080p **|de00099a1fc928f292bb92d62a0841ac7104e31c
+HYPERMOTION|LaLiga TV Hypermotion 2|h2|LaLiga TV Hypermotion 2 720p *|c0a65c43437197b24b216c44de4276a17a468554
+HYPERMOTION|LaLiga TV Hypermotion 2|h2|LaLiga TV Hypermotion 2 1080p *|e3138f1a8f174892b7b7f3af6daf7ee3a15888c6
+HYPERMOTION|LaLiga TV Hypermotion 2|h2|LaLiga TV Hypermotion 2 1080p **|bf511b771c3f2e3cc81fbf9d6c70935fc6eb5fdb
+HYPERMOTION|LaLiga TV Hypermotion 3|h3|LaLiga TV Hypermotion 3 1080p **|95df96f9b2a4f41526e90acda27deb456d66e999
+LIGA DE CAMPEONES||lc5|M+ Liga de Campeones 8 1080p *|0fac49adf9451d3c0442cbbf12aa3483d4435b45
+MOVISTAR|Movistar Plus+ HD|mp|MOVISTAR PLUS 720p *|d2b5299ed45cbaf35482bb0869b2c2f75fbed64a
+MOVISTAR|Movistar Plus+ HD|mp|MOVISTAR PLUS 1080p *|a2d33536b7d55727c8f6bea010624d6478c3ba2d
+MOVISTAR|Movistar Plus+ HD|mp|MOVISTAR PLUS 1080p **|0b05fa66cfd62f9d4f686ff42f0c52ff3196a9fa
+MOVISTAR DEPORTES|M+ Deportes HD|md|M+ Deportes 720p *|d6fcb14b103a665b537b31dde0faf573f0528204
+MOVISTAR DEPORTES|M+ Deportes HD|md|M+ Deportes 720p **|63307e32e9cbf51e7ca610f9fac0b9910217ea49
+MOVISTAR DEPORTES|M+ Deportes HD|md|M+ Deportes 1080p *|7793c6658b8d9c5e6219f27ce54e20ca1b8c0859
+MOVISTAR DEPORTES|M+ Deportes HD|md|M+ Deportes 1080p **|403354bfa8ec7769589b18977c22b99f1cae5aca
+MOVISTAR DEPORTES|M+ Deportes 2 HD|md2|M+ Deportes 2 720p *|f62f06bb905564bf718467658947e24c2b21735f
+MOVISTAR DEPORTES|M+ Deportes 2 HD|md2|M+ Deportes 2 720p **|592c427008038847d6486daa7c3afd7a72f447da
+MOVISTAR DEPORTES|M+ Deportes 2 HD|md2|M+ Deportes 2 1080p *|1c15bb40e6b2d153e3b30ed28eaa057ea44c3f41
+MOVISTAR DEPORTES|M+ Deportes 2 HD|md2|M+ Deportes 2 1080p **|ac66efa6cf24464dcc7f94049775ae580d7ba569
+MOVISTAR DEPORTES|M+ Deportes 3|md3|M+ Deportes 3 720p *|b53deba2d4f6a26d6fe69cffec360e1916d77fa8
+MOVISTAR DEPORTES|M+ Deportes 3|md3|M+ Deportes 3 720p **|c47fe0698f928f92481ca709ead6ff7b635a8bf9
+MOVISTAR DEPORTES|M+ Deportes 3|md3|M+ Deportes 3 1080p *|335b8e8849b99763fe51b7aecef2338ffb8d0101
+MOVISTAR DEPORTES|M+ Deportes 4|md4|M+ Deportes 4 720p *|aabc797c7fa011ad4ad08b7bdaa9dc61e2cfb5ed
+MOVISTAR DEPORTES|M+ Deportes 4|md4|M+ Deportes 4 1080p **|4c9ddbeab40539125f41e75e534e18d20046e43a
+MOVISTAR DEPORTES|M+ Deportes 6|md6|M+ Deportes 6 1080p *|cb389520f92a6ec25a14e9887103fb7463c0ced4
+MOVISTAR DEPORTES|M+ Deportes 7|md6|M+ Deportes 7 1080p *|f7626fe1c26a7161ab25626482248fe06d5f08ee
+MOVISTAR DEPORTES|M+ Deportes 7|md6|M+ Deportes 7 1080p **|a255f1972d81d8e716a987b1e9b02a1905eb081c
+MOVISTAR DEPORTES|M+ Deportes 8|md8|M+ Deportes 8 1080p **|29b1e1f1009f52d5adf95e4d6089154d8ec0365b
+MOVISTAR DEPORTES|M+ Golf HD|golf|M+ Golf 720p *|8a9ef473bdd364a94c02932f10d7a57c2043e5dd
+MOVISTAR DEPORTES|M+ Golf HD|golf|M+ Golf 1080p *|342e270fda21e0fa6e0ee9d90a15933d04fbceed
+MOVISTAR DEPORTES|M+ Golf 2 HD|golf2|M+ Golf 2 1080p *|8c22182e8ebe7320c97d87d030a6b5741c84f782
+MOVISTAR DEPORTES|M+ Vamos HD|vamos|M+ Vamos 720p *|9311a4590f5966acbb77e4c2d13e1be17fd258b4
+MOVISTAR DEPORTES|M+ Vamos HD|vamos|M+ Vamos 720p **|7f33dc6152f265be28b0292c5c5f4b9f457b9811
+MOVISTAR DEPORTES|M+ Vamos HD|vamos|M+ Vamos 1080p *|9e5da99bac88a4a3ed200d3bdf260b683145ca57
+MOVISTAR DEPORTES|M+ Vamos HD|vamos|M+ Vamos 1080p **|1b0374aae74e9792034b21298d6b3dfa25bc60c1
+MOVISTAR DEPORTES|M+ Vamos 2|vamos|M+ VAMOS 2 720p *|eadc069bbd45d77cb33ca3bac6f6d86281597122
+MOVISTAR DEPORTES|M+ Vamos 2|vamos|M+ VAMOS 2 1080p *|8fd3ab88c95744e502aca1cdb369e07941914344
+MOVISTAR DEPORTES|M+ Vamos 2|vamos|M+ VAMOS 2 1080p **|acd22bfea329235832b0d1d8d1ab7a963b31d5c7
+MOVISTAR DEPORTES|M+ Vamos 3|vamos|M+ VAMOS 3 720p **|354a0fac478c2887a6e0382b1f39a54a5f7f7de1
+MOVISTAR DEPORTES|M+ Vamos 3|vamos|M+ VAMOS 3 1080p *|8d752ceceaa26b063d8edfa9c70352ada62c424d
+MOVISTAR DEPORTES|M+ Vamos 3|vamos|M+ VAMOS 3 1080p *|30de10517ae304747a56addc1dfba2e963852e52
+MOVISTAR DEPORTES|M+ Vamos 3|vamos|M+ VAMOS 3 1080p **|acc2d46eaf6a0b4c3dbd299ffcd67c2b946c2c3e
+RFEF TV|Primera Federación|rfef|RFEF TV 1080p *|0664b139ecacfe236cab92ebbb26f2d5a6816455
+RFEF TV|Primera Federación|rfef|RFEF TV 1080p *|af565d3fa5193d629eaf01b4fe080b734170d14e
+RFEF TV|Primera Federación|rfef|RFEF TV 1080p **|2042a3df45db52568fb629ca10b8b62b16c4f9d6
+RFEF TV|Primera Federación|rfef|RFEF TV 1080p **|eb1a92754ca21883e4473646eed3a5d69202e629
+TDT||c4|CUATRO 1080p **|98ca3466e722d21487635e3b73b791edd348e67f
+TDT|La 1 HD|la1|La 1 TVE 1080p **|4ce1d784cf9b1fda3f73a5a1eedcd342b952bc29
+TDT|La 1 HD|la1|La 1 TVE 4K **|fff8654ad6ef3ddb4ce3998bda9056ab28a66a1a
+TDT|La 2|la2|La 2 TVE 1080p *|303502c689c33f8ff8539a036225c029e42e2bf8
+TDT|La 2|la2|La 2 TVE 1080p **|fd4e2f0d5cd849a9f2f64f33c05aea5278031542
+TDT|||M+ 0 1080p **|24e29dc1ea31fb0c6f634a99093f60a1bbbf2497
+TDT|Telecinco HD|t5|Telecinco 1080p **|14b1f7bf6e42f9b7dbb3213cedc6086f7908ac28
+DEPORTES||bein|Bein Sports 3 TR 720p *|a782c192e3b091ca9ecdd84a566ca06da4d6c1e1
+DEPORTES||bein|Bein Sports TR 720p *|6f9f2661c77e3d6fefcc59aa4354eafce7711903
+DEPORTES|Esport 3|es3|Esport3 720p *|1c2b17f41b46cabbc60c64d500fd4a07b1089b7b
+DEPORTES|Esport 3|es3|Esport3 1080p *|720111bc8ab44e425e24b93785f06ba3184ef3a4
+DEPORTES|Esport 3|es3|Esport3 1080p **|1aacd162a6e6fcd06216da5a39ebe335ad2a97b4
+DEPORTES|Real Madrid TV|rm|Real Madrid TV 1080p *|b1a862efaf38730ffdb5a016a5d1d06dbca0ef6a
+DEPORTES|Real Madrid TV|rm|Real Madrid TV 1080p **|2cb1ae3c7959c66481b7f16cedf6f5a171b08983
+DEPORTES||st|SPORT TV3 1080p *|e39c5d28437407c7c0b3efb97634b2a877c820bb
+DEPORTES||st|SPORT TV3 1080p **|58aa5c9ef0c976b07a2ea2a8cb56647dd6c822b3
+DEPORTES||st|Sport TV+ 1080p *|8ba4bff3d47cb79e9046e9f4bb465992716964cd
+DEPORTES|Teledeporte|tdp|Teledeporte 720p **|c7d8405bdef3650b9bac58042c3708440ef286a8
+DEPORTES|Teledeporte|tdp|Teledeporte 1080p *|f608f9cb7099d94172739494e8864e8b5b6a4360
+DEPORTES|Teledeporte|tdp|Teledeporte 1080p **|f80b9184bdd16a335d523ea3ea15b8e9a1c3bbcc
+MOTOGP|DAZN MotoGP|moto|Dazn MotoGP 720p *|218137b5dc6bb17ec3df65019225ceb7ddeb37e6
+MOTOGP|DAZN MotoGP|moto|Dazn MotoGP 1080p *|aaf8f939186264a31449c5e31ebf424965b0369f
+MOTOGP|DAZN MotoGP|moto|Dazn MotoGP 1080p *|002ebb242685b729fd1235fc24c93110593343a6
+NBA||nbae|NBA ESPN 720p *|cb5a1f48efe2c30db178955bdc2fddf89d547ab4
+NBA||nbae|NBA ESPN 1080p *|5b40c99863fb0d912953974d96c1d2485cdeb5e7
+NBA||nbalp|NBA League Pass 1080p *|2eedcbcc7173d3622804609460687d3e5a19e1ff
+NBA||nbalp|NBA League Pass 1080p *|8698d62f3b2a35aabb599c420b06945ea006400b
+NBA||nbalp|NBA League Pass 1080p **|09368635b716c33a43695a48e6cfe903eac25e20
+TENNIS||sky|Sky Sport Tennis 1080p *|569690a53345272ddc77b6fbae82ea5f5735e661
+TENNIS||sky|Sky Sport Tennis 1080p **|9074d0586cce4f2be3d8966555fc3bf3f3795c1a
+TENNIS||tc|Tennis Channel 1080p *|6945bf402126a38905b2645d61f9915a3b5a8b09
+TENNIS||tc|Tennis Channel 1080p **|c1e3479282920d097550ce68edbfb17888ea9474
+TOROS|||Onetoro TV 1080p *|8b6daf481a4c2eed0c1b6a473a841aea980d188c
+UFC||pu|Paramount+ UFC *|604dbb2d4b6e38f9b0a6b90383d2b4b95de227d4
+UFC||pu|Paramount+ UFC *|17a6ce9faa711ae9006ff4df7cd02cc139a59658
+UFC||pu|Paramount+ UFC *|8facb2f49afa91a5658c743e18d4bdfb6410fa8c
+UFC||pu|Paramount+ UFC *|1f0247b5b940472734b915c9cb3d4cd1f64e01ae
+UFC||pu|Paramount+ UFC **|f5de5b408c4dab065ef7cfe9c295a1202b49a816`;
+
+const DB={main:[],custom:[]};
+let epgUrls=DEFAULT_EPG.slice();
+let listInfo='copia integrada',epgInfo='pendiente';
+let EPG={},EPGDISP={};   // EPG: idXml -> [[inicio,fin,título,descripción],...]
+
+// ── utilidades ──
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fixMoji(s){s=String(s);if(/[ÃÂ]/.test(s)){try{return decodeURIComponent(escape(s));}catch(e){}}return s;}
+function hhmm(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function hm(ms){return hhmm(new Date(ms));}
+function cleanName(n){return String(n).replace(/\s*\*+\s*$/,'').replace(/\b(4K|FHD|HD|SD|1080p|720p|480p)\b/gi,'').replace(/\s+/g,' ').trim();}
+function norm(s){return fixMoji(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\+/g,'plus').replace(/[^a-z0-9]/g,'');}
+
+// ── crear canal ──
+function makeChannel(rawName,grp,logo,tvg,id,label){
+  const name=fixMoji(rawName).trim();
+  const m=name.match(/(\*+)\s*$/);
+  const src=m?(m[1].length>1?'FUENTE 2':'FUENTE 1'):(label||LIST_NAME);
+  const up=name.toUpperCase();
+  let q='';
+  if(/\b4K\b/.test(up))q='4K';
+  else if(/1080|\bFHD\b/.test(up))q='FHD';
+  else if(/720|\bHD\b/.test(up))q='HD';
+  else if(/480|\bSD\b/.test(up))q='SD';
+  const dn=name.replace(/\s*\*+\s*$/,'');
+  return {n:dn,g:fixMoji(grp||'OTROS').toUpperCase().trim()||'OTROS',lo:logo||'',id:id,q:q,s:src,i:sportIcon(dn),t:fixMoji(tvg||''),e:''};
+}
+function loadSnapshot(){
+  return SNAP.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+    const p=l.split('|');
+    return makeChannel(p[3],p[0],SL[p[2]]||'',p[1],p[4]);
+  });
+}
+
+// ── descarga de la lista (directo → proxies CORS) ──
+const LIST_PROXIES=[
+  u=>u,
+  u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+  u=>`https://corsproxy.io/?${encodeURIComponent(u)}`
+];
+async function fetchListText(url){
+  for(const p of LIST_PROXIES){
+    try{
+      const ctrl=new AbortController();
+      const tid=setTimeout(()=>ctrl.abort(),15000);
+      const r=await fetch(p(url),{signal:ctrl.signal,cache:'no-store'});
+      clearTimeout(tid);
+      if(!r.ok)continue;
+      const t=await r.text();
+      if(t.includes('#EXTINF'))return t;
+    }catch(e){/* siguiente */}
+  }
+  return null;
+}
+async function loadMainList(){
+  listInfo='⏳ cargando...';setStatus();
+  const text=await fetchListText(LIST_URL);
+  if(text){
+    const ch=parseM3UText(text);
+    if(ch.length){
+      DB.main=ch;
+      epgUrls=ch.epg&&ch.epg.length?ch.epg:DEFAULT_EPG.slice();
+      try{localStorage.setItem(LIST_CACHE_KEY,JSON.stringify({t:Date.now(),text:text}));}catch(e){}
+      listInfo='actualizada '+hhmm(new Date());
+      if(Object.keys(EPG).length)resolveAll();
+      refreshUI();
+      showToast(`✓ ${LIST_NAME} — ${ch.length} canales`);
+      return true;
+    }
+  }
+  listInfo=listInfo.startsWith('⏳')?'sin conexión (copia guardada)':listInfo;
+  refreshUI();
+  showToast('⚠ No se pudo actualizar la lista, uso la copia guardada');
+  return false;
+}
+
+// ── EPG (XMLTV) ──
+function xmltvDate(s){
+  const m=String(s).match(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)?\s*([+-]\d{4})?/);
+  if(!m)return NaN;
+  let off=0;
+  if(m[7])off=(m[7][0]==='-'?-1:1)*(parseInt(m[7].slice(1,3),10)*60+parseInt(m[7].slice(3,5),10));
+  return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0))-off*60000;
+}
+function xt(s){
+  return String(s).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'")
+    .replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(+n)).replace(/&amp;/g,'&').trim();
+}
+function buildWant(){
+  const w=new Set();
+  [...DB.main,...DB.custom].forEach(c=>{
+    if(c.t)w.add(norm(c.t));
+    const cn=cleanName(c.n);
+    w.add(norm(cn));w.add(norm(cn+' HD'));
+  });
+  w.delete('');
+  return w;
+}
+function resolveAll(){
+  const idNorm={};
+  Object.keys(EPG).forEach(k=>{idNorm[norm(k)]=k;});
+  let ok=0;
+  [...DB.main,...DB.custom].forEach(c=>{
+    const cn=cleanName(c.n);
+    const ks=[];
+    if(c.t)ks.push(norm(c.t));
+    ks.push(norm(cn),norm(cn+' HD'));
+    c.e='';
+    for(const k of ks){
+      const id=idNorm[k]||EPGDISP[k];
+      if(id&&EPG[id]){c.e=id;break;}
+    }
+    if(c.e)ok++;
+  });
+  return ok;
+}
+async function openStream(url){
+  const tries=[u=>u,u=>`https://corsproxy.io/?${encodeURIComponent(u)}`];
+  for(const p of tries){
+    try{const r=await fetch(p(url));if(r.ok&&r.body)return r;}catch(e){}
+  }
+  return null;
+}
+// Lee el XMLTV en streaming y se queda solo con los canales de la lista (ahorra memoria en móvil)
+async function readXmltv(url,st){
+  const r=await openStream(url);
+  if(!r)return false;
+  let body=r.body;
+  if(/\.gz(\?|$)/i.test(url)){
+    if(typeof DecompressionStream==='undefined')return false;
+    body=body.pipeThrough(new DecompressionStream('gzip'));
+  }
+  const rd=body.getReader(),dec=new TextDecoder('utf-8');
+  const now=Date.now(),tmin=now-2*3600e3,tmax=now+36*3600e3;
+  let buf='',chDone=false,bytes=0;
+  for(;;){
+    const x=await rd.read();
+    if(x.value){bytes+=x.value.length;buf+=dec.decode(x.value,{stream:true});}
+    if(x.done)buf+=dec.decode();
+    const cut=buf.lastIndexOf('</programme>');
+    if(cut>=0){
+      const chunk=buf.slice(0,cut+12);
+      buf=buf.slice(cut+12);
+      if(!chDone){
+        const chRe=/<channel\s+id="([^"]*)"[^>]*>([\s\S]*?)<\/channel>/g;
+        let m;
+        while((m=chRe.exec(chunk))){
+          const id=xt(m[1]);
+          const dre=/<display-name[^>]*>([\s\S]*?)<\/display-name>/g;
+          let d;
+          while((d=dre.exec(m[2]))){
+            const k=norm(xt(d[1]));
+            if(st.want.has(k)){if(!st.disp[k])st.disp[k]=id;st.dispIds.add(id);}
+          }
+        }
+        chDone=true;
+      }
+      const prRe=/<programme\s+([^>]*?)>([\s\S]*?)<\/programme>/g;
+      let m;
+      while((m=prRe.exec(chunk))){
+        const a=m[1];
+        const cm=a.match(/channel="([^"]*)"/);
+        if(!cm)continue;
+        const ch=xt(cm[1]);
+        if(!(st.dispIds.has(ch)||st.want.has(norm(ch))))continue;
+        const sm=a.match(/start="([^"]+)"/),em=a.match(/stop="([^"]+)"/);
+        if(!sm||!em)continue;
+        const s=xmltvDate(sm[1]),e=xmltvDate(em[1]);
+        if(!(e>tmin&&s<tmax))continue;
+        const tm=m[2].match(/<title[^>]*>([\s\S]*?)<\/title>/);
+        if(!tm)continue;
+        const dm=m[2].match(/<desc[^>]*>([\s\S]*?)<\/desc>/);
+        (st.data[ch]||(st.data[ch]=[])).push([s,e,xt(tm[1]),dm?xt(dm[1]).slice(0,240):'']);
+      }
+    }
+    const mb=Math.floor(bytes/1048576);
+    if(mb!==st.lastMB){st.lastMB=mb;epgInfo='⏳ descargando '+mb+' MB';setStatus();}
+    if(x.done)break;
+  }
+  Object.keys(st.data).forEach(k=>st.data[k].sort((p,q)=>p[0]-q[0]));
+  return true;
+}
+function readEpgCache(){
+  try{const c=JSON.parse(localStorage.getItem(EPG_CACHE_KEY)||'null');return c&&c.epg?c:null;}catch(e){return null;}
+}
+let epgBusy=false;
+async function loadEpg(force){
+  if(epgBusy)return;
+  epgBusy=true;
+  try{
+    const want=buildWant();
+    const sig=want.size+':'+[...want].sort().join('').length;
+    const cache=readEpgCache();
+    if(!force&&cache&&cache.sig===sig&&Date.now()-cache.t<EPG_TTL){
+      EPG=cache.epg;EPGDISP=cache.disp||{};
+      finishEpg('caché de '+hhmm(new Date(cache.t)));
+      return;
+    }
+    epgInfo='⏳ descargando...';setStatus();
+    const urls=[...new Set(epgUrls)];
+    for(const url of urls){
+      const st={want:want,disp:{},dispIds:new Set(),data:{},lastMB:-1};
+      let ok=false;
+      try{ok=await readXmltv(url,st);}catch(e){ok=false;}
+      if(ok&&Object.keys(st.data).length){
+        EPG=st.data;EPGDISP=st.disp;
+        try{localStorage.setItem(EPG_CACHE_KEY,JSON.stringify({t:Date.now(),sig:sig,epg:EPG,disp:EPGDISP}));}catch(e){}
+        finishEpg('actualizada '+hhmm(new Date()));
+        return;
+      }
+    }
+    if(cache){EPG=cache.epg;EPGDISP=cache.disp||{};finishEpg('caché antigua');}
+    else{epgInfo='⚠ no disponible';setStatus();showToast('⚠ No se pudo cargar la guía EPG');}
+  }finally{epgBusy=false;}
+}
+function finishEpg(how){
+  const ok=resolveAll();
+  epgInfo=`${ok}/${DB.main.length+DB.custom.length} canales · ${how}`;
+  buildStats();render();setStatus();
+}
+async function refreshAll(manual){
+  if(manual)showToast('🔄 Actualizando lista y guía...');
+  await loadMainList();
+  await loadEpg(!!manual);
+}
+
+// ── pintar EPG ──
+function epgNowNext(e){
+  const a=EPG[e];
+  if(!a)return null;
+  const n=Date.now();
+  const i=a.findIndex(p=>p[0]<=n&&n<p[1]);
+  if(i>=0)return {now:a[i],next:a[i+1]||null};
+  return {now:null,next:a.find(p=>p[0]>n)||null};
+}
+function epgHTML(e){
+  if(!e)return '';
+  const r=epgNowNext(e);
+  if(!r||(!r.now&&!r.next))return '';
+  let h='';
+  if(r.now){
+    const pct=Math.max(0,Math.min(100,(Date.now()-r.now[0])/(r.now[1]-r.now[0])*100));
+    h+=`<div class="ep-now"><span class="ep-t">${esc(r.now[2])}</span><span class="ep-h">${hm(r.now[0])}–${hm(r.now[1])}</span></div><div class="ep-bar"><i style="width:${pct.toFixed(0)}%"></i></div>`;
+  }
+  if(r.next)h+=`<div class="ep-nx">▸ ${hm(r.next[0])} ${esc(r.next[2])}</div>`;
+  return h;
+}
+function refreshEpgDom(){
+  document.querySelectorAll('.epg[data-e]').forEach(el=>{el.innerHTML=epgHTML(el.dataset.e);});
+}
+function modalEpg(e){
+  const a=e&&EPG[e];
+  if(!a)return '';
+  const n=Date.now();
+  const idx=a.findIndex(p=>p[1]>n);
+  if(idx<0)return '';
+  return a.slice(idx,idx+6).map(p=>{
+    const now=p[0]<=n;
+    return `<div class="mo-ep${now?' now':''}"><span class="mo-eh">${hm(p[0])}</span><div><b>${esc(p[2])}</b>${now&&p[3]?`<div class="mo-ed">${esc(p[3])}</div>`:''}</div></div>`;
+  }).join('');
+}
+function setStatus(){
+  const el=document.getElementById('lbSt');
+  if(el)el.innerHTML=`📡 ${LIST_NAME}: <b>${esc(listInfo)}</b> &nbsp;·&nbsp; 📅 EPG: <b>${esc(epgInfo)}</b>`;
+}
+
+// ═══════════════════════════════════════════════════
+// FAVORITOS — persistidos en localStorage
+// ═══════════════════════════════════════════════════
+const FAV_KEY='socram_favs_v1';
+let favs=new Set();
+
+function loadFavs(){
+  try{const d=localStorage.getItem(FAV_KEY);if(d)favs=new Set(JSON.parse(d));}catch(e){}
+}
+function saveFavs(){
+  try{localStorage.setItem(FAV_KEY,JSON.stringify([...favs]));}catch(e){}
+}
+function toggleFav(id){
+  const adding=!favs.has(id);
+  if(adding){favs.add(id);showToast('★ Añadido a favoritos');}
+  else{favs.delete(id);showToast('☆ Eliminado de favoritos');}
+  saveFavs();
+  const btn=document.getElementById('fav-'+id.slice(0,8));
+  const card=document.getElementById('card-'+id.slice(0,8));
+  if(btn){
+    btn.classList.toggle('on',favs.has(id));
+    btn.textContent=favs.has(id)?'★':'☆';
+    // Pop animation
+    btn.classList.remove('pop');
+    void btn.offsetWidth;
+    btn.classList.add('pop');
+    setTimeout(()=>btn.classList.remove('pop'),400);
+  }
+  if(card){card.classList.toggle('is-fav',favs.has(id));}
+  buildStats();
+  buildTabs();
+  if(curGrp==='FAVORITOS') render();
+}
+
+// ═══════════════════════════════════════════════════
+// UI STATE
+// ═══════════════════════════════════════════════════
+const GI={'MUNDIAL':'🏆','LA LIGA':'🇪🇸','LIGA DE CAMPEONES':'⭐','MOVISTAR DEPORTES':'📺','FORMULA 1':'🏎️','DAZN':'🎯','EUROSPORT':'🌍','FUTBOL INT':'🌐','HYPERMOTION':'⚡','COPA DEL REY':'🏆','MOTOR':'🏍️','MOTOGP':'🏍️','DEPORTES':'🎽','TENNIS':'🎾','TDT':'📡','1RFEF':'⚽','RFEF TV':'⚽','MOVISTAR':'📱','BALONCESTO':'🏀','NBA':'🏀','UFC':'🥊','TOROS':'🐂','OTROS':'📺','FAVORITOS':'⭐'};
+const TO_PREF=['LA LIGA','LIGA DE CAMPEONES','MOVISTAR DEPORTES','BALONCESTO','NBA','FORMULA 1','MOTOGP','MOTOR','DAZN','EUROSPORT','HYPERMOTION','RFEF TV','1RFEF','DEPORTES','TENNIS','UFC','TOROS','TDT','MOVISTAR','OTROS'];
+let curLista='main', curGrp='TODOS', srch='', moUrl='';
+const qc=q=>q==='FHD'?'qf':q==='HD'?'qh':q==='4K'?'q4':q==='SD'?'qs':'';
+
+function getCurList(){return curLista==='custom'?DB.custom:DB.main;}
+function groupOrder(list){
+  const used=[...new Set(list.map(c=>c.g))];
+  return [...TO_PREF.filter(g=>used.includes(g)),...used.filter(g=>!TO_PREF.includes(g))];
+}
+
+function buildStats(){
+  const list=getCurList();
+  const gs=new Set(list.map(c=>c.g));
+  document.getElementById('lbCnt').textContent=list.length;
+  document.getElementById('stb').innerHTML=
+    `<div class="sti"><span class="stn">${list.length}</span><span class="stl">CANALES</span></div>`+
+    `<div class="sti"><span class="stn">${gs.size}</span><span class="stl">GRUPOS</span></div>`+
+    `<div class="sti"><span class="stn">${list.filter(c=>c.q==='FHD').length}</span><span class="stl">FHD</span></div>`+
+    `<div class="sti"><span class="stn">${list.filter(c=>c.q==='4K').length}</span><span class="stl">4K</span></div>`+
+    `<div class="sti"><span class="stn">${list.filter(c=>c.e).length}</span><span class="stl">CON EPG</span></div>`+
+    `<div class="sti"><span class="stn">${favs.size}</span><span class="stl">FAVORITOS</span></div>`;
+}
+
+function buildTabs(){
+  const tabs=['TODOS','FAVORITOS',...groupOrder(getCurList())];
+  document.getElementById('tw').innerHTML=tabs.map(g=>{
+    const ic=GI[g]||'📺';
+    const lb=g==='LIGA DE CAMPEONES'?'CHAMPIONS':g==='MOVISTAR DEPORTES'?'M+ DEPORTES':g;
+    const isFavTab=g==='FAVORITOS';
+    return `<div class="tab${g===curGrp?' on':''}${isFavTab?' fav-tab':''}" data-g="${esc(g)}" onclick="sg(this.dataset.g)">${ic} ${esc(lb)}${isFavTab&&favs.size>0?` (${favs.size})`:''}</div>`;
+  }).join('');
+}
+
+function sg(g){curGrp=g;srch='';document.getElementById('srch').value='';buildTabs();render();}
+
+function refreshUI(){
+  const used=new Set(getCurList().map(c=>c.g));
+  if(curGrp!=='TODOS'&&curGrp!=='FAVORITOS'&&!used.has(curGrp))curGrp='TODOS';
+  buildStats();buildTabs();render();setStatus();
+}
+
+function setLista(k){
+  if(k==='custom'&&!DB.custom.length)return;
+  curLista=k;
+  document.getElementById('btnMain').classList.toggle('on',k==='main');
+  document.getElementById('btnL3').classList.toggle('on',k==='custom');
+  if(curGrp!=='FAVORITOS'){curGrp='TODOS';srch='';document.getElementById('srch').value='';}
+  buildStats();buildTabs();render();
+  const nm=k==='custom'?customListName:LIST_NAME;
+  showToast(`✓ ${nm} — ${getCurList().length} canales`);
+}
+
+function cardHTML(c){
+  const bid='cp'+c.id.slice(0,8);
+  const fid='fav-'+c.id.slice(0,8);
+  const cid='card-'+c.id.slice(0,8);
+  const isFav=favs.has(c.id);
+  const sn=esc(c.n.replace(/\\/g,'\\\\').replace(/'/g,"\\'")),si=esc(c.id.replace(/'/g,"\\'"));
+  const se=encodeURIComponent(c.e||'');
+  const lg=c.lo?`<img class="clg" src="${esc(c.lo)}" loading="lazy" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="clb" style="display:none">${esc(c.n.slice(0,5))}</div>`:`<div class="clb">${esc(c.n.slice(0,5))}</div>`;
+  return `<div class="cc${isFav?' is-fav':''}" id="${cid}">
+    <div class="clw">${lg}<span class="csb">${c.i||'📺'}</span></div>
+    <div class="ci">
+      <div class="cn" title="${esc(c.n)}">${esc(c.n)}</div>
+      <div class="cm"><span class="cs">${esc(c.s)}</span>${c.q?`<span class="cq ${qc(c.q)}">${c.q}</span>`:''}</div>
+      <div class="epg" data-e="${esc(c.e||'')}">${epgHTML(c.e)}</div>
+    </div>
+    <div class="ca">
+      <div class="ca-top">
+        <button class="bpl" onclick="oMo('${sn}','${si}','${se}')">▶ ABRIR</button>
+        <button class="bfav${isFav?' on':''}" id="${fid}" onclick="toggleFav('${si}')" title="${isFav?'Quitar de favoritos':'Añadir a favoritos'}">${isFav?'★':'☆'}</button>
+      </div>
+      <button class="bcp" id="${bid}" onclick="cpL('${si}','${bid}')">📋 COPIAR ENLACE</button>
+    </div>
+  </div>`;
+}
+
+function matchCh(c,q){
+  if(!q)return true;
+  if(c.n.toLowerCase().includes(q)||c.g.toLowerCase().includes(q)||c.s.toLowerCase().includes(q))return true;
+  const r=c.e?epgNowNext(c.e):null;
+  return !!(r&&r.now&&r.now[2].toLowerCase().includes(q));
+}
+
+function render(){
+  const el=document.getElementById('main');
+
+  // FAVORITOS
+  if(curGrp==='FAVORITOS'){
+    if(favs.size===0){
+      el.innerHTML=`<div class="fav-empty">
+        <div class="fav-empty-i">⭐</div>
+        <div class="fav-empty-t">Sin favoritos aún</div>
+        <div class="fav-empty-s">Pulsa <strong>☆</strong> en cualquier canal<br>para guardarlo aquí</div>
+      </div>`;
+      return;
+    }
+    const allChannels=[...DB.main,...DB.custom];
+    const seen=new Set();
+    const favChannels=[];
+    allChannels.forEach(c=>{
+      if(favs.has(c.id)&&!seen.has(c.id)){seen.add(c.id);favChannels.push(c);}
+    });
+    el.innerHTML=`<div class="cah"><span class="cai">⭐</span><div class="cat">FAVORITOS</div><div class="cac">${favChannels.length} guardados</div></div><div class="cg">${favChannels.map(cardHTML).join('')}</div>`;
+    return;
+  }
+
+  const q=srch.toLowerCase();
+  const fil=getCurList().filter(c=>(curGrp==='TODOS'||c.g===curGrp)&&matchCh(c,q));
+  if(!fil.length){el.innerHTML=`<div class="empty"><div class="empty-i">📭</div><div class="empty-t">Sin canales</div></div>`;return;}
+  if(curGrp==='TODOS'&&!srch){
+    const bg={};fil.forEach(c=>{if(!bg[c.g])bg[c.g]=[];bg[c.g].push(c);});
+    const ord=groupOrder(fil);
+    el.innerHTML=ord.map(g=>`<div style="margin-bottom:20px"><div class="cah"><span class="cai">${GI[g]||'📺'}</span><div class="cat">${esc(g)}</div><div class="cac">${bg[g].length}</div></div><div class="cg">${bg[g].map(cardHTML).join('')}</div></div>`).join('');
+  }else{
+    const ic=curGrp!=='TODOS'?(GI[curGrp]||'📺'):'🔍';
+    const t=curGrp==='TODOS'?'BÚSQUEDA':curGrp;
+    el.innerHTML=`<div class="cah"><span class="cai">${ic}</span><div class="cat">${esc(t)}</div><div class="cac">${fil.length}</div></div><div class="cg">${fil.map(cardHTML).join('')}</div>`;
+  }
+}
+
+// MODAL
+function oMo(n,id,e){moUrl=`acestream://${id}`;document.getElementById('moT').textContent=n;document.getElementById('moL').textContent=moUrl;document.getElementById('moA').href=moUrl;document.getElementById('moC').textContent='📋 COPIAR';document.getElementById('moE').innerHTML=modalEpg(e?decodeURIComponent(e):'');document.getElementById('mov').classList.add('open');}
+function cMo(){document.getElementById('mov').classList.remove('open');}
+function cpMo(){doCopy(moUrl,()=>{document.getElementById('moC').textContent='✓';setTimeout(()=>document.getElementById('moC').textContent='📋 COPIAR',2000);});}
+function cpL(id,bid){doCopy(`acestream://${id}`,()=>{const b=document.getElementById(bid);if(b){const p=b.textContent;b.textContent='✓ Copiado';b.classList.add('ok');setTimeout(()=>{b.textContent=p;b.classList.remove('ok');},1500);}});}
+function doCopy(t,cb){const ok=()=>{showToast('✓ Copiado');if(cb)cb();};navigator.clipboard?navigator.clipboard.writeText(t).then(ok).catch(()=>{fbC(t);ok();}):( fbC(t),ok());}
+function fbC(t){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0;left:-9999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2500);}
+
+document.getElementById('srch').addEventListener('input',function(){srch=this.value.trim();if(srch){curGrp='TODOS';buildTabs();}render();});
+document.getElementById('mov').addEventListener('click',e=>{if(e.target===document.getElementById('mov'))cMo();});
+
+// ═══════════════════════════════════════════════════
+// LISTA 3 — CARGA M3U EXTERNA
+// ═══════════════════════════════════════════════════
+DB.custom=[];
+let customListName='Mi Lista';
+const M3U_SAVED_KEY='socram_m3u_saved';
+const M3U_PROXIES=[
+  u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+  u=>`https://corsproxy.io/?${encodeURIComponent(u)}`,
+  u=>`https://thingproxy.freeboard.io/fetch/${encodeURIComponent(u)}`,
+  u=>u, // directo
+];
+
+function openM3U(){
+  document.getElementById('m3uOverlay').classList.add('open');
+  renderSavedLists();
+  resetProgress();
+}
+function closeM3U(){document.getElementById('m3uOverlay').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM3U();});
+
+function setProgress(txt,pct,show=true){
+  const pg=document.getElementById('m3uProgress');
+  pg.classList.toggle('show',show);
+  if(show){
+    document.getElementById('m3uProgTxt').textContent=txt;
+    document.getElementById('m3uProgFill').style.width=pct+'%';
+  }
+}
+function resetProgress(){setProgress('',0,false);}
+
+// ── PARSER M3U ──
+function parseTvgUrls(text){
+  const m=text.match(/url-tvg="([^"]*)"/i);
+  if(!m)return [];
+  return [...new Set(m[1].split(',').map(s=>s.trim()).filter(Boolean))];
+}
+function parseM3UText(text,label){
+  const channels=[];
+  const lines=text.split(/\r\n|\r|\n/).map(l=>l.trim()).filter(Boolean);
+  let cur=null;
+  for(const l of lines){
+    if(l.startsWith('#EXTINF')){
+      const g=(l.match(/group-title="([^"]*)"/)||[])[1]||'OTROS';
+      const lo=(l.match(/tvg-logo="([^"]*)"/)||[])[1]||'';
+      const t=(l.match(/tvg-id="([^"]*)"/)||[])[1]||'';
+      const k=l.lastIndexOf('",');
+      const name=(k>=0?l.slice(k+2):l.slice(l.indexOf(',')+1)).trim();
+      cur={name:name,g:g,lo:lo,t:t};
+    }else if(l.startsWith('#')){
+      continue;
+    }else if(cur){
+      let id=null;
+      const mAce=l.match(/acestream:\/\/([a-f0-9]{40})/i);
+      const mHttp=l.match(/[?&]id=([a-f0-9]{40})/i);
+      const mPath=l.match(/\/([a-f0-9]{40})(?:[?/]|$)/i);
+      if(mAce)id=mAce[1];
+      else if(mHttp)id=mHttp[1];
+      else if(mPath)id=mPath[1];
+      if(id&&!/^off$/i.test(cleanName(cur.name))){
+        channels.push(makeChannel(cur.name,cur.g,cur.lo,cur.t,id.toLowerCase(),label));
+      }
+      cur=null;
+    }
+  }
+  channels.epg=parseTvgUrls(text);
+  return channels;
+}
+
+function sportIcon(n){
+  const k=n.toLowerCase();
+  if(k.includes('f1')||k.includes('formula'))return '🏎️';
+  if(k.includes('moto'))return '🏍️';
+  if(k.includes('tenis')||k.includes('tennis'))return '🎾';
+  if(k.includes('basket')||k.includes('nba'))return '🏀';
+  if(k.includes('golf'))return '⛳';
+  if(k.includes('baloncesto'))return '🏀';
+  if(k.includes('toro'))return '🐂';
+  if(k.includes('liga')||k.includes('hypermotion')||k.includes('rfef')||k.includes('futbol'))return '⚽';
+  if(k.includes('ufc')||k.includes('box'))return '🥊';
+  if(k.includes('mundial')||k.includes('world'))return '🌍';
+  if(k.includes('disney')||k.includes('kids'))return '🎠';
+  if(k.includes('cine')||k.includes('film')||k.includes('movie'))return '🎬';
+  return '📺';
+}
+
+function applyCustomList(channels,name){
+  if(!channels.length){showToast('⚠ No se encontraron canales Acestream');return;}
+  DB.custom=channels;resolveAll();
+  customListName=name;
+  document.getElementById('l3name').textContent=name.slice(0,14)+(name.length>14?'…':'');
+  document.getElementById('btnL3').style.display='';
+  closeM3U();
+  setLista('custom');
+  showToast(`✓ ${name} — ${channels.length} canales cargados`);
+  // Save to saved list
+  saveToSavedLists(name,channels);
+  loadEpg(true);
+}
+
+// ── CARGAR DESDE URL ──
+async function loadM3UFromUrl(){
+  const url=document.getElementById('m3uUrl').value.trim();
+  if(!url){showToast('⚠ Introduce una URL');return;}
+  const btn=document.getElementById('m3uLoadUrlBtn');
+  btn.disabled=true;
+  setProgress('Conectando...',10);
+  let text=null;
+  for(const [i,proxy] of M3U_PROXIES.entries()){
+    try{
+      setProgress(`Intentando proxy ${i+1}/${M3U_PROXIES.length}...`,20+i*20);
+      const ctrl=new AbortController();
+      const tid=setTimeout(()=>ctrl.abort(),12000);
+      const r=await fetch(proxy(url),{signal:ctrl.signal});
+      clearTimeout(tid);
+      if(r.ok){
+        setProgress('Descargando...',80);
+        text=await r.text();
+        if(text.includes('#EXTM3U')||text.includes('#EXTINF'))break;
+        text=null;
+      }
+    }catch(e){/* siguiente proxy */}
+  }
+  btn.disabled=false;
+  if(!text){setProgress('❌ No se pudo cargar la lista. Prueba con archivo local.',100);return;}
+  setProgress('Procesando canales...',90);
+  const channels=parseM3UText(text,'LISTA 3');
+  setProgress(`✓ ${channels.length} canales encontrados`,100);
+  const name=url.split('/').pop().replace(/\.m3u.*/,'').slice(0,20)||'Mi Lista';
+  setTimeout(()=>applyCustomList(channels,name),400);
+}
+
+// ── CARGAR DESDE ARCHIVO ──
+function loadM3UFromFile(input){
+  const file=input.files[0];
+  if(!file)return;
+  setProgress('Leyendo archivo...',30);
+  const reader=new FileReader();
+  reader.onload=e=>{
+    setProgress('Procesando...',70);
+    const text=e.target.result;
+    const channels=parseM3UText(text,'LISTA 3');
+    const name=file.name.replace(/\.m3u.*/i,'').slice(0,20)||'Mi Lista';
+    setProgress(`✓ ${channels.length} canales encontrados`,100);
+    setTimeout(()=>applyCustomList(channels,name),300);
+  };
+  reader.onerror=()=>setProgress('❌ Error al leer el archivo',100);
+  reader.readAsText(file,'utf-8');
+}
+
+// ── LISTAS GUARDADAS ──
+function saveToSavedLists(name,channels){
+  try{
+    let saved=JSON.parse(localStorage.getItem(M3U_SAVED_KEY)||'[]');
+    // Remove duplicate name
+    saved=saved.filter(s=>s.name!==name);
+    // Save only IDs to avoid huge storage (rebuild channels from m3u on load)
+    saved.unshift({name,count:channels.length,data:channels.slice(0,500)});
+    // Keep max 5 saved lists
+    saved=saved.slice(0,5);
+    localStorage.setItem(M3U_SAVED_KEY,JSON.stringify(saved));
+  }catch(e){}
+}
+
+function renderSavedLists(){
+  let saved=[];
+  try{saved=JSON.parse(localStorage.getItem(M3U_SAVED_KEY)||'[]');}catch(e){}
+  const el=document.getElementById('m3uSavedList');
+  const sec=document.getElementById('m3uSavedSection');
+  if(!saved.length){
+    el.innerHTML=`<div class="m3u-saved-empty">Sin listas guardadas aún</div>`;
+    return;
+  }
+  sec.style.display='';
+  el.innerHTML=saved.map((s,i)=>`
+    <div class="m3u-saved-item" onclick="loadSaved(${i})">
+      <span style="font-size:14px">📋</span>
+      <span class="m3u-saved-name">${s.name}</span>
+      <span class="m3u-saved-cnt">${s.count} canales</span>
+      <button class="m3u-saved-del" onclick="deleteSaved(event,${i})" title="Eliminar">✕</button>
+    </div>`).join('');
+}
+
+function loadSaved(i){
+  try{
+    const saved=JSON.parse(localStorage.getItem(M3U_SAVED_KEY)||'[]');
+    if(saved[i]){
+      DB.custom=saved[i].data||[];resolveAll();
+      customListName=saved[i].name;
+      document.getElementById('l3name').textContent=customListName.slice(0,14);
+      document.getElementById('btnL3').style.display='';
+      closeM3U();
+      setLista('custom');
+      showToast(`✓ ${customListName} — ${DB.custom.length} canales`);
+    }
+  }catch(e){}
+}
+
+function deleteSaved(e,i){
+  e.stopPropagation();
+  try{
+    let saved=JSON.parse(localStorage.getItem(M3U_SAVED_KEY)||'[]');
+    saved.splice(i,1);
+    localStorage.setItem(M3U_SAVED_KEY,JSON.stringify(saved));
+    renderSavedLists();
+    showToast('✓ Lista eliminada');
+  }catch(e){}
+}
+
+// Drag & drop
+(function(){
+  const drop=document.getElementById('m3uDrop');
+  if(!drop)return;
+  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag');});
+  drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));
+  drop.addEventListener('drop',e=>{
+    e.preventDefault();drop.classList.remove('drag');
+    const file=e.dataTransfer.files[0];
+    if(file){const fi=document.getElementById('m3uFile');fi.files=e.dataTransfer.files;loadM3UFromFile(fi);}
+  });
+})();
+
+// Close on overlay click
+document.getElementById('m3uOverlay').addEventListener('click',function(e){if(e.target===this)closeM3U();});
+
+// ── THEME TOGGLE ──
+function toggleTheme(){
+  const isLight=document.body.classList.toggle('light');
+  localStorage.setItem('socram_theme',isLight?'light':'dark');
+  const btn=document.getElementById('btnTheme');
+  btn.textContent=isLight?'🌑':'🌙';
+  btn.classList.remove('spin');void btn.offsetWidth;btn.classList.add('spin');
+  setTimeout(()=>btn.classList.remove('spin'),450);
+  // Update meta theme-color
+  document.querySelector('meta[name=theme-color]').content=isLight?'#ffffff':'#e8192c';
+}
+// Restore saved theme
+(function(){
+  const saved=localStorage.getItem('socram_theme');
+  if(saved==='light'){
+    document.body.classList.add('light');
+    const btn=document.getElementById('btnTheme');
+    if(btn)btn.textContent='🌑';
+    document.querySelector('meta[name=theme-color]').content='#ffffff';
+  }
+})();
+
+// INIT
+loadFavs();
+(function(){
+  let ch=null;
+  try{
+    const c=JSON.parse(localStorage.getItem(LIST_CACHE_KEY)||'null');
+    if(c&&c.text){
+      ch=parseM3UText(c.text);
+      if(ch.length){listInfo='copia guardada de '+hhmm(new Date(c.t));if(ch.epg.length)epgUrls=ch.epg;}
+      else ch=null;
+    }
+  }catch(e){ch=null;}
+  if(!ch){ch=loadSnapshot();listInfo='copia integrada';}
+  DB.main=ch;
+  const c=readEpgCache();
+  if(c){EPG=c.epg;EPGDISP=c.disp||{};epgInfo=resolveAll()+'/'+DB.main.length+' canales · caché';}
+})();
+buildStats();
+buildTabs();
+render();
+setStatus();
+refreshAll(false);                       // descarga la lista de Dropbox y la guía
+setInterval(refreshEpgDom,60000);        // avanza "ahora / siguiente" cada minuto
+setInterval(()=>refreshAll(false),3600000); // recarga cada hora
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshEpgDom();});
+
+// ═══════════════════════════════════════════════════
+// PWA
+// ═══════════════════════════════════════════════════
+(function(){
+  const m={
+    name:"SOCRAM TV",short_name:"SOCRAM TV",
+    description:"Canales Acestream y favoritos",
+    start_url:"./socram-tv.html",display:"standalone",
+    background_color:"#0a0a0f",theme_color:"#e8192c",orientation:"any",
+    icons:[
+      {src:"https://raw.githubusercontent.com/socramtv/SocramAce/refs/heads/main/icon-192.png",sizes:"192x192",type:"image/png",purpose:"any maskable"},
+      {src:"https://raw.githubusercontent.com/socramtv/SocramAce/refs/heads/main/icon-512.png",sizes:"512x512",type:"image/png",purpose:"any maskable"}
+    ]
+  };
+  const b=new Blob([JSON.stringify(m)],{type:'application/manifest+json'});
+  document.getElementById('mf').href=URL.createObjectURL(b);
+})();
+
+if('serviceWorker' in navigator){
+  const sw=`const V='sv10';
+self.addEventListener('install',e=>{e.waitUntil(self.skipWaiting())});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  if(!e.request.url.startsWith('http')||e.request.method!=='GET')return;
+  e.respondWith(fetch(e.request).then(r=>{if(r.ok&&e.request.destination==='document'){const c=r.clone();caches.open(V).then(ch=>ch.put(e.request,c))}return r}).catch(()=>caches.match(e.request)));
+});`;
+  navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'application/javascript'})),{scope:'./'}).catch(()=>{});
+}
+
+let dp=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('ib').classList.add('show');});
+document.getElementById('bInst').addEventListener('click',()=>{
+  if(dp){dp.prompt();dp.userChoice.then(()=>{dp=null;document.getElementById('ib').classList.remove('show');});}
+  else alert('📲 Instalar SOCRAM TV:\n\nAndroid Chrome: menú ⋮ → Añadir a pantalla de inicio\niOS Safari: ⎙ compartir → En el inicio\nPC Chrome/Edge: ➕ en la barra de dirección');
+});
+document.getElementById('bDis').addEventListener('click',()=>{document.getElementById('ib').classList.remove('show');sessionStorage.setItem('ib_d','1');});
+window.addEventListener('appinstalled',()=>{document.getElementById('ib').classList.remove('show');showToast('✓ SOCRAM TV instalada');});
+if(!window.matchMedia('(display-mode:standalone)').matches&&!sessionStorage.getItem('ib_d'))
+  setTimeout(()=>document.getElementById('ib').classList.add('show'),2000);
+</script>
+</body>
+</html>
