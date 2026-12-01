@@ -572,6 +572,7 @@ function loadSnapshot(){
 // ── descarga de la lista: se prueban en paralelo varias rutas y gana la primera que responda ──
 const LIST_ALT=LIST_URL.replace('://www.dropbox.com/','://dl.dropboxusercontent.com/');
 const LIST_TRIES=[
+  ['github','acetv.txt',u=>u],   // mismo sitio que la web: sin problemas de CORS
   ['dropbox-cdn',LIST_ALT,u=>u],
   ['dropbox',LIST_URL,u=>u],
   ['allorigins',LIST_ALT,u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`],
