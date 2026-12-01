@@ -569,29 +569,43 @@ function loadSnapshot(){
   });
 }
 
-// ── descarga de la lista (directo → proxies CORS) ──
-const LIST_PROXIES=[
-  u=>u,
-  u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
-  u=>`https://corsproxy.io/?${encodeURIComponent(u)}`
+// ── descarga de la lista: se prueban en paralelo varias rutas y gana la primera que responda ──
+const LIST_ALT=LIST_URL.replace('://www.dropbox.com/','://dl.dropboxusercontent.com/');
+const LIST_TRIES=[
+  ['dropbox-cdn',LIST_ALT,u=>u],
+  ['dropbox',LIST_URL,u=>u],
+  ['allorigins',LIST_ALT,u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`],
+  ['corsproxy',LIST_ALT,u=>`https://corsproxy.io/?${encodeURIComponent(u)}`],
+  ['codetabs',LIST_ALT,u=>`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`],
+  ['thingproxy',LIST_ALT,u=>`https://thingproxy.freeboard.io/fetch/${u}`]
 ];
-async function fetchListText(url){
-  for(const p of LIST_PROXIES){
-    try{
-      const ctrl=new AbortController();
-      const tid=setTimeout(()=>ctrl.abort(),15000);
-      const r=await fetch(p(url),{signal:ctrl.signal,cache:'no-store'});
-      clearTimeout(tid);
-      if(!r.ok)continue;
-      const t=await r.text();
-      if(t.includes('#EXTINF'))return t;
-    }catch(e){/* siguiente */}
+let listDiag='';
+async function tryOne(nm,url,f){
+  const ctrl=new AbortController();
+  const tid=setTimeout(()=>ctrl.abort(),12000);
+  try{
+    const r=await fetch(f(url),{signal:ctrl.signal,cache:'no-store'});
+    if(!r.ok)throw new Error(nm+' '+r.status);
+    const t=await r.text();
+    if(!t.includes('#EXTINF'))throw new Error(nm+' sin lista');
+    return t;
+  }catch(e){
+    throw new Error(e&&e.message&&e.message.startsWith(nm)?e.message:nm+' bloqueado');
+  }finally{clearTimeout(tid);}
+}
+async function fetchListText(){
+  try{
+    const t=await Promise.any(LIST_TRIES.map(x=>tryOne(x[0],x[1],x[2])));
+    listDiag='';
+    return t;
+  }catch(e){
+    listDiag=(e.errors||[e]).map(x=>x.message).join(' · ');
+    return null;
   }
-  return null;
 }
 async function loadMainList(){
   listInfo='⏳ cargando...';setStatus();
-  const text=await fetchListText(LIST_URL);
+  const text=await fetchListText();
   if(text){
     const ch=parseM3UText(text);
     if(ch.length){
@@ -798,7 +812,7 @@ function modalEpg(e){
 }
 function setStatus(){
   const el=document.getElementById('lbSt');
-  if(el)el.innerHTML=`📡 ${LIST_NAME}: <b>${esc(listInfo)}</b> &nbsp;·&nbsp; 📅 EPG: <b>${esc(epgInfo)}</b>`;
+  if(el)el.innerHTML=`📡 ${LIST_NAME}: <b>${esc(listInfo)}</b> &nbsp;·&nbsp; 📅 EPG: <b>${esc(epgInfo)}</b>`+(listDiag&&listInfo.indexOf('actualizada')!==0?`<br>⚠ ${esc(listDiag)}`:'');
 }
 
 // ═══════════════════════════════════════════════════
